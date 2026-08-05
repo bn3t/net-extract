@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Regex Extractor — Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>URL Regex Extractor — Rules</h1>
+    <p class="hint">
+      Each rule is tested against the target you choose — the request URL, or
+      each request/response header value (e.g. <code>Authorization: Bearer …</code>).
+      If the pattern has a capturing group, group 1 is extracted; otherwise the
+      full match is used.
+    </p>
+
+    <section id="rules-list" aria-label="Rules"></section>
+
+    <button id="add-rule" class="primary">+ Add rule</button>
+  </main>
+
+  <template id="rule-template">
+    <div class="rule">
+      <div class="rule-row">
+        <label class="toggle" title="Enable / disable">
+          <input type="checkbox" class="rule-enabled">
+          <span>On</span>
+        </label>
+        <input type="text" class="rule-name" placeholder="Name (e.g. Session ID)">
+        <select class="rule-target" title="What this rule scans">
+          <option value="url">URL</option>
+          <option value="request">Request header</option>
+          <option value="response">Response header</option>
+        </select>
+        <input type="text" class="rule-pattern" placeholder="Pattern (e.g. session=([a-zA-Z0-9]+))" spellcheck="false">
+        <input type="text" class="rule-flags" placeholder="Flags" value="gi" spellcheck="false" maxlength="6">
+        <button class="rule-delete" title="Delete rule">✕</button>
+      </div>
+      <div class="rule-error" hidden></div>
+    </div>
+  </template>
+
+  <script src="options.js"></script>
+</body>
+</html>

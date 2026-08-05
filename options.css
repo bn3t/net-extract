@@ -1,0 +1,130 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0;
+  background: #f6f7f9;
+  color: #1d2733;
+}
+
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.hint {
+  color: #5b6b7c;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.rule {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.rule-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #5b6b7c;
+  white-space: nowrap;
+}
+
+input[type="text"] {
+  border: 1px solid #c8d1db;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 13px;
+  min-width: 0; /* allow flex items to shrink instead of overflowing the row */
+}
+
+.rule-name {
+  flex: 0 0 130px;
+}
+
+.rule-target {
+  flex: 0 0 auto;
+  border: 1px solid #c8d1db;
+  border-radius: 6px;
+  padding: 7px 6px;
+  font-size: 12px;
+  background: #fff;
+  color: #1d2733;
+}
+
+.rule-pattern {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.rule-flags {
+  flex: 0 0 60px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  text-align: center;
+}
+
+.rule-pattern.invalid,
+.rule-flags.invalid {
+  border-color: #d64545;
+  background: #fdf3f3;
+}
+
+.rule-error {
+  color: #b52f2f;
+  font-size: 12px;
+  margin-top: 6px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.rule-delete {
+  border: none;
+  background: transparent;
+  color: #8b98a7;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.rule-delete:hover {
+  background: #fdeaea;
+  color: #b52f2f;
+}
+
+.rule.disabled input[type="text"] {
+  opacity: 0.5;
+}
+
+.primary {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #1d4fd7;
+}
