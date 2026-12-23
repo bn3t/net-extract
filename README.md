@@ -1,6 +1,6 @@
 # URL Regex Extractor
 
-Chrome extension (Manifest V3) that captures network request URLs of the active tab, matches them against configurable regex rules, and lists the extracted values in the popup for easy copying.
+Chrome extension (Manifest V3) that matches each tab's network request URLs, header values and cookies against configurable regex rules, and lists the extracted values in the popup for easy copying.
 
 ## Install (developer mode)
 
@@ -35,3 +35,16 @@ Chrome extension (Manifest V3) that captures network request URLs of the active 
 - A tab's matches reset when it navigates to a new page, keeping what the page's own request found (URL, headers and cookies, including redirect hops such as an SSO callback); nothing is persisted across browser restarts (matches live in `chrome.storage.session`)
 - Rules are stored in `chrome.storage.sync` and sync across your Chrome profile
 - Requests not tied to a tab (`tabId === -1`) are ignored
+
+## Layout
+
+```
+manifest.json       MV3 manifest (webRequest, webNavigation, storage + <all_urls>)
+background.js       service worker: request listeners, rule matching, per-tab matches, badge
+popup.html/css/js   extracted values for the active tab, Copy and Clear buttons
+options.html/css/js rule editor
+scripts/package.sh  builds the Chrome Web Store zip into dist/
+docs/               release guide and store listing copy
+```
+
+Releasing: see [docs/RELEASING.md](docs/RELEASING.md). Privacy policy: [PRIVACY.md](PRIVACY.md).
