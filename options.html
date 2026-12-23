@@ -10,9 +10,11 @@
     <h1>URL Regex Extractor — Rules</h1>
     <p class="hint">
       Each rule is tested against the target you choose — the request URL, or
-      each request/response header value (e.g. <code>Authorization: Bearer …</code>).
+      each request/response header value (e.g. <code>Authorization: Bearer …</code>),
+      or the value of a named cookie sent or set by the request.
       If the pattern has a capturing group, group 1 is extracted; otherwise the
-      full match is used.
+      full match is used. For cookie rules, leave the pattern empty to take the
+      whole cookie value.
     </p>
 
     <section id="rules-list" aria-label="Rules"></section>
@@ -32,7 +34,9 @@
           <option value="url">URL</option>
           <option value="request">Request header</option>
           <option value="response">Response header</option>
+          <option value="cookie">Cookie</option>
         </select>
+        <input type="text" class="rule-cookie-name" placeholder="Cookie name" spellcheck="false" hidden>
         <input type="text" class="rule-pattern" placeholder="Pattern (e.g. session=([a-zA-Z0-9]+))" spellcheck="false">
         <input type="text" class="rule-flags" placeholder="Flags" value="gi" spellcheck="false" maxlength="6">
         <button class="rule-delete" title="Delete rule">✕</button>

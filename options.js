@@ -16,8 +16,17 @@ async function loadRules() {
 async function saveRules() {
   // Only persist rules whose regex compiles; invalid ones stay in the UI
   // with an inline error but are not saved.
-  const valid = rules.filter((r) => validateRegex(r.pattern, r.flags) === null);
+  const valid = rules.filter((r) => validateRule(r) === null);
   await chrome.storage.sync.set({ [STORAGE_KEY]: valid });
+}
+
+// Returns an error message string, or null if the rule can be saved.
+function validateRule(rule) {
+  if (rule.target === "cookie") {
+    if (!rule.cookieName) return "Cookie name is empty";
+    if (!rule.pattern) return null; // empty pattern = whole cookie value
+  }
+  return validateRegex(rule.pattern, rule.flags);
 }
 
 // Returns an error message string, or null if the regex is valid.
@@ -49,6 +58,7 @@ function renderRule(rule) {
   const enabledEl = node.querySelector(".rule-enabled");
   const nameEl = node.querySelector(".rule-name");
   const targetEl = node.querySelector(".rule-target");
+  const cookieNameEl = node.querySelector(".rule-cookie-name");
   const patternEl = node.querySelector(".rule-pattern");
   const flagsEl = node.querySelector(".rule-flags");
   const deleteEl = node.querySelector(".rule-delete");
@@ -57,14 +67,24 @@ function renderRule(rule) {
   enabledEl.checked = rule.enabled;
   nameEl.value = rule.name;
   targetEl.value = rule.target || "url";
+  cookieNameEl.value = rule.cookieName || "";
   patternEl.value = rule.pattern;
   flagsEl.value = rule.flags;
   node.classList.toggle("disabled", !rule.enabled);
 
   function updateValidation() {
-    const error = validateRegex(rule.pattern, rule.flags);
-    patternEl.classList.toggle("invalid", error !== null);
-    flagsEl.classList.toggle("invalid", error !== null && rule.pattern !== "");
+    const isCookie = rule.target === "cookie";
+    cookieNameEl.hidden = !isCookie;
+    patternEl.placeholder = isCookie
+      ? "Pattern (optional — empty takes the whole value)"
+      : "Pattern (e.g. session=([a-zA-Z0-9]+))";
+
+    const error = validateRule(rule);
+    const nameError = isCookie && !rule.cookieName;
+    cookieNameEl.classList.toggle("invalid", nameError);
+    const regexError = error !== null && !nameError;
+    patternEl.classList.toggle("invalid", regexError);
+    flagsEl.classList.toggle("invalid", regexError && rule.pattern !== "");
     errorEl.hidden = error === null;
     errorEl.textContent = error || "";
   }
@@ -82,6 +102,13 @@ function renderRule(rule) {
 
   targetEl.addEventListener("change", () => {
     rule.target = targetEl.value;
+    updateValidation();
+    saveRules();
+  });
+
+  cookieNameEl.addEventListener("input", () => {
+    rule.cookieName = cookieNameEl.value.trim();
+    updateValidation();
     saveRules();
   });
 

@@ -71,6 +71,15 @@ input[type="text"] {
   color: #1d2733;
 }
 
+.rule-cookie-name {
+  flex: 0 0 130px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.rule-cookie-name[hidden] {
+  display: none;
+}
+
 .rule-pattern {
   flex: 1 1 auto;
   min-width: 0;
@@ -83,6 +92,7 @@ input[type="text"] {
   text-align: center;
 }
 
+.rule-cookie-name.invalid,
 .rule-pattern.invalid,
 .rule-flags.invalid {
   border-color: #d64545;

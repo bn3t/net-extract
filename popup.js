@@ -7,6 +7,7 @@ const TARGET_LABELS = {
   url: "URL",
   request: "Req header",
   response: "Resp header",
+  cookie: "Cookie",
 };
 
 let activeTabId = null;
